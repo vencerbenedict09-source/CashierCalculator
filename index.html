@@ -13,52 +13,81 @@
   </header>
 
   <main class="calculator-layout">
-    <!-- Admin settings can be added here as we build the project. -->
+    <!-- Admin tools let the cashier add products and set their prices. -->
     <section class="panel" id="admin-section" aria-labelledby="admin-heading">
       <h2 id="admin-heading">Admin</h2>
-      <p class="section-description">Manage the cashier settings.</p>
+      <p class="section-description">Add products and set their prices.</p>
 
       <div class="form-group">
-        <label for="tax-rate">Tax rate (%)</label>
-        <input type="number" id="tax-rate" name="tax-rate" min="0" step="0.01" placeholder="Example: 5">
+        <label for="new-product-name">Product name</label>
+        <input type="text" id="new-product-name" name="new-product-name" placeholder="Example: Notebook">
       </div>
 
-      <button type="button" id="save-settings-button">Save Settings</button>
+      <button type="button" id="add-product-button">Add Product</button>
+
+      <p id="add-product-message" class="form-message" aria-live="polite"></p>
+
+      <div class="form-group admin-price-group">
+        <label for="admin-product-select">Choose a product</label>
+        <select id="admin-product-select" name="admin-product-select">
+          <option value="">Select a product</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="admin-product-price">Product price ($)</label>
+        <input type="number" id="admin-product-price" name="admin-product-price" min="0" step="0.01" placeholder="0.00">
+      </div>
+
+      <button type="button" id="save-price-button">Save Price</button>
+
+      <p id="price-message" class="form-message" aria-live="polite"></p>
     </section>
 
-    <!-- The transaction form will collect items and payment details. -->
+    <!-- This section lets the cashier build a shopping cart. -->
     <section class="panel" id="transaction-section" aria-labelledby="transaction-heading">
       <h2 id="transaction-heading">New Transaction</h2>
-      <p class="section-description">Enter the details for a new sale.</p>
+      <p class="section-description">Choose products and add them to the cart.</p>
+
+      <button type="button" id="new-transaction-button">New Transaction</button>
+      <p id="transaction-message" class="form-message" aria-live="polite"></p>
 
       <div class="form-group">
-        <label for="item-name">Item name</label>
-        <input type="text" id="item-name" name="item-name" placeholder="Example: Notebook">
+        <label for="transaction-product-select">Product</label>
+        <select id="transaction-product-select" name="transaction-product-select">
+          <option value="">Select a product</option>
+        </select>
       </div>
 
       <div class="form-group">
-        <label for="item-price">Item price ($)</label>
-        <input type="number" id="item-price" name="item-price" min="0" step="0.01" placeholder="0.00">
+        <label for="item-price">Price per unit ($)</label>
+        <input type="text" id="item-price" name="item-price" placeholder="Choose a product" readonly>
       </div>
 
-      <div class="form-group">
-        <label for="item-quantity">Quantity</label>
-        <input type="number" id="item-quantity" name="item-quantity" min="1" step="1" value="1">
+      <div class="form-group quantity-group">
+        <span class="field-label">Selected quantity</span>
+        <p id="quantity-display" class="quantity-display" aria-live="polite">1 unit</p>
+        <div class="quantity-buttons" aria-label="Choose quantity">
+          <button type="button" id="quantity-1" data-quantity="1">1</button>
+          <button type="button" id="quantity-2" data-quantity="2">2</button>
+          <button type="button" id="quantity-3" data-quantity="3">3</button>
+          <button type="button" id="quantity-4" data-quantity="4">4</button>
+          <button type="button" id="quantity-5" data-quantity="5">5</button>
+          <button type="button" id="quantity-6" data-quantity="6">6</button>
+          <button type="button" id="quantity-7" data-quantity="7">7</button>
+          <button type="button" id="quantity-8" data-quantity="8">8</button>
+          <button type="button" id="quantity-9" data-quantity="9">9</button>
+        </div>
+        <button type="button" id="unit-button" class="unit-button">Unit</button>
       </div>
 
-      <button type="button" id="add-item-button">Add Item</button>
+      <button type="button" id="add-to-cart-button">Add to Cart</button>
 
-      <h3>Items</h3>
+      <h3>Shopping Cart</h3>
       <ul id="transaction-items" class="item-list">
         <li class="empty-message">No items added yet.</li>
       </ul>
-
-      <div class="form-group">
-        <label for="amount-paid">Amount paid ($)</label>
-        <input type="number" id="amount-paid" name="amount-paid" min="0" step="0.01" placeholder="0.00">
-      </div>
-
-      <button type="button" id="complete-sale-button">Complete Sale</button>
+      <p id="cart-total" class="cart-total">Cart total: $0.00</p>
     </section>
 
     <!-- This area will show the finished sale details later. -->

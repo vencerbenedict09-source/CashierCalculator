@@ -69,7 +69,14 @@ body {
   font-weight: bold;
 }
 
-.form-group input {
+.field-label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
   width: 100%;
   padding: 10px;
   border: 1px solid #bdc9ce;
@@ -77,9 +84,20 @@ body {
   font: inherit;
 }
 
-.form-group input:focus {
+.form-group input:focus,
+.form-group select:focus {
   outline: 2px solid #73b9ad;
   outline-offset: 1px;
+}
+
+.form-message {
+  min-height: 20px;
+  margin: 10px 0 16px;
+  color: #14574f;
+}
+
+.admin-price-group {
+  margin-top: 22px;
 }
 
 button {
@@ -98,6 +116,37 @@ button:hover {
 
 .item-list {
   padding-left: 20px;
+}
+
+.quantity-display {
+  margin: 0 0 10px;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.quantity-buttons {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.quantity-buttons button {
+  padding: 9px;
+}
+
+.unit-button {
+  background-color: #607078;
+}
+
+.unit-button:hover {
+  background-color: #4a5a61;
+}
+
+.cart-total {
+  padding-top: 10px;
+  border-top: 1px solid #d8e0e3;
+  font-weight: bold;
 }
 
 .empty-message {
