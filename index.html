@@ -88,12 +88,14 @@
         <li class="empty-message">No items added yet.</li>
       </ul>
       <p id="cart-total" class="cart-total">Cart total: $0.00</p>
+      <button type="button" id="pay-button">Pay</button>
+      <div id="payment-result" class="payment-result" aria-live="polite"></div>
     </section>
 
-    <!-- This area will show the finished sale details later. -->
+    <!-- A receipt is created here after the cashier clicks Pay. -->
     <section class="panel receipt-panel" id="receipt-section" aria-labelledby="receipt-heading">
       <h2 id="receipt-heading">Receipt</h2>
-      <p class="section-description">The current transaction receipt will appear here.</p>
+      <p class="section-description">The receipt will appear here after payment.</p>
 
       <div id="receipt-content" class="receipt-content">
         <p class="empty-message">No transaction to display yet.</p>

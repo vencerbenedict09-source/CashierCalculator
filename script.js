@@ -117,6 +117,9 @@ const addToCartButton = document.getElementById("add-to-cart-button");
 const newTransactionButton = document.getElementById("new-transaction-button");
 const transactionItemsList = document.getElementById("transaction-items");
 const cartTotalDisplay = document.getElementById("cart-total");
+const payButton = document.getElementById("pay-button");
+const paymentResult = document.getElementById("payment-result");
+const receiptContent = document.getElementById("receipt-content");
 
 // Find a product by its name in the Admin product array.
 function findProduct(productName) {
@@ -178,7 +181,7 @@ function updateCartDisplay() {
     const lineTotal = cartItem.price * cartItem.quantity;
     const itemRow = document.createElement("li");
 
-    itemRow.textContent = cartItem.name + " — " + cartItem.quantity + " x $" + cartItem.price.toFixed(2) + " = $" + lineTotal.toFixed(2);
+    itemRow.textContent = cartItem.name + " - " + cartItem.quantity + " x $" + cartItem.price.toFixed(2) + " = $" + lineTotal.toFixed(2);
     transactionItemsList.appendChild(itemRow);
     cartTotal += lineTotal;
   }
@@ -222,8 +225,83 @@ newTransactionButton.addEventListener("click", function () {
   transactionProductSelect.value = "";
   itemPriceInput.value = "";
   quantityDisplay.textContent = "Selected quantity: 1 unit";
+  paymentResult.innerHTML = "";
+  receiptContent.innerHTML = "";
+
+  const emptyReceiptMessage = document.createElement("p");
+  emptyReceiptMessage.className = "empty-message";
+  emptyReceiptMessage.textContent = "No transaction to display yet.";
+  receiptContent.appendChild(emptyReceiptMessage);
+
   transactionMessage.textContent = "New transaction started.";
   updateCartDisplay();
+});
+
+// Add one line of text to a section of the page.
+function addReceiptLine(parentElement, text, className) {
+  const line = document.createElement("p");
+  line.textContent = text;
+
+  if (className !== "") {
+    line.className = className;
+  }
+
+  parentElement.appendChild(line);
+}
+
+// Calculate the subtotal, tax, and final total for all products in the cart.
+function calculatePaymentTotals() {
+  let subtotal = 0;
+
+  for (let i = 0; i < cartItems.length; i++) {
+    subtotal += cartItems[i].price * cartItems[i].quantity;
+  }
+
+  const tax = subtotal * 0.05;
+  const grandTotal = subtotal + tax;
+
+  return { subtotal: subtotal, tax: tax, grandTotal: grandTotal };
+}
+
+// Create a receipt with the date, each cart item, and the payment totals.
+function createReceipt(totals) {
+  receiptContent.innerHTML = "";
+
+  const receiptDate = new Date().toLocaleString();
+  addReceiptLine(receiptContent, "Date and time: " + receiptDate, "");
+
+  const itemsHeading = document.createElement("h3");
+  itemsHeading.textContent = "Purchased Products";
+  receiptContent.appendChild(itemsHeading);
+
+  for (let i = 0; i < cartItems.length; i++) {
+    const cartItem = cartItems[i];
+    const lineTotal = cartItem.price * cartItem.quantity;
+    const itemDetails = cartItem.name + " - $" + cartItem.price.toFixed(2) + " each x " + cartItem.quantity + " = $" + lineTotal.toFixed(2);
+    addReceiptLine(receiptContent, itemDetails, "receipt-item");
+  }
+
+  addReceiptLine(receiptContent, "Subtotal: $" + totals.subtotal.toFixed(2), "");
+  addReceiptLine(receiptContent, "Tax (5%): $" + totals.tax.toFixed(2), "");
+  addReceiptLine(receiptContent, "Grand total: $" + totals.grandTotal.toFixed(2), "payment-grand-total");
+}
+
+// Pay for the cart, display the totals, and show its receipt.
+payButton.addEventListener("click", function () {
+  if (cartItems.length === 0) {
+    transactionMessage.textContent = "Add at least one product before paying.";
+    paymentResult.innerHTML = "";
+    return;
+  }
+
+  const totals = calculatePaymentTotals();
+  paymentResult.innerHTML = "";
+  addReceiptLine(paymentResult, "Subtotal: $" + totals.subtotal.toFixed(2), "");
+  addReceiptLine(paymentResult, "Tax (5%): $" + totals.tax.toFixed(2), "");
+  addReceiptLine(paymentResult, "Grand total: $" + totals.grandTotal.toFixed(2), "payment-grand-total");
+
+  createReceipt(totals);
+  transactionMessage.textContent = "Payment complete. Your receipt is ready.";
 });
 
 // Show the starting empty cart total when the page first opens.

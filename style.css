@@ -149,6 +149,26 @@ button:hover {
   font-weight: bold;
 }
 
+.payment-result {
+  margin-top: 16px;
+  padding: 12px;
+  background-color: #f8fafb;
+  border-radius: 4px;
+}
+
+.payment-result p {
+  margin: 4px 0;
+}
+
+.payment-grand-total {
+  font-weight: bold;
+}
+
+.receipt-item {
+  padding-bottom: 8px;
+  border-bottom: 1px solid #d8e0e3;
+}
+
 .empty-message {
   color: #738087;
 }
@@ -162,7 +182,7 @@ button:hover {
 }
 
 .receipt-content p {
-  margin: 0;
+  margin: 0 0 10px;
 }
 
 /* Stack the sections on smaller screens so they stay easy to read. */
