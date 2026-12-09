@@ -50,6 +50,7 @@ addProductButton.addEventListener("click", function () {
 
   // Select the new product so its price can be entered next.
   adminProductSelect.value = productName;
+  adminProductPriceInput.value = "";
   transactionProductSelect.value = productName;
   showSelectedProductPrice();
   newProductNameInput.value = "";
@@ -189,6 +190,17 @@ function updateCartDisplay() {
   cartTotalDisplay.textContent = "Cart total: $" + cartTotal.toFixed(2);
 }
 
+// Clear payment details whenever the cart changes so an old receipt is not shown.
+function clearPaymentAndReceipt() {
+  paymentResult.innerHTML = "";
+  receiptContent.innerHTML = "";
+
+  const emptyReceiptMessage = document.createElement("p");
+  emptyReceiptMessage.className = "empty-message";
+  emptyReceiptMessage.textContent = "No transaction to display yet.";
+  receiptContent.appendChild(emptyReceiptMessage);
+}
+
 // Add the selected product and quantity if the product has a saved price.
 addToCartButton.addEventListener("click", function () {
   const selectedProduct = findProduct(transactionProductSelect.value);
@@ -208,12 +220,26 @@ addToCartButton.addEventListener("click", function () {
     return;
   }
 
+  // Count this product's current units so separate additions cannot exceed nine.
+  let quantityAlreadyInCart = 0;
+  for (let i = 0; i < cartItems.length; i++) {
+    if (cartItems[i].name === selectedProduct.name) {
+      quantityAlreadyInCart += cartItems[i].quantity;
+    }
+  }
+
+  if (quantityAlreadyInCart + selectedQuantity > 9) {
+    transactionMessage.textContent = "A product can have at most 9 units in one transaction.";
+    return;
+  }
+
   cartItems.push({
     name: selectedProduct.name,
     price: selectedProduct.price,
     quantity: selectedQuantity
   });
 
+  clearPaymentAndReceipt();
   updateCartDisplay();
   transactionMessage.textContent = selectedProduct.name + " added to the cart.";
 });
@@ -225,13 +251,7 @@ newTransactionButton.addEventListener("click", function () {
   transactionProductSelect.value = "";
   itemPriceInput.value = "";
   quantityDisplay.textContent = "Selected quantity: 1 unit";
-  paymentResult.innerHTML = "";
-  receiptContent.innerHTML = "";
-
-  const emptyReceiptMessage = document.createElement("p");
-  emptyReceiptMessage.className = "empty-message";
-  emptyReceiptMessage.textContent = "No transaction to display yet.";
-  receiptContent.appendChild(emptyReceiptMessage);
+  clearPaymentAndReceipt();
 
   transactionMessage.textContent = "New transaction started.";
   updateCartDisplay();
